@@ -10,13 +10,13 @@ class ApplicationController < ActionController::Base
       flash[:notice] = "ログインが必要です"
       redirect_to("/login")
     end
-  end  
+  end
 
   def forbid_login_user
       if @current_user
         flash[:notice] = "すでにログインしています"
         redirect_to("/posts/index")
-    end
+      end
   end
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern

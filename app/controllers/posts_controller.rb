@@ -6,6 +6,7 @@ class PostsController < ApplicationController
 
   def show
     @post = Post.find_by(id: params[:id])
+    @user = @post.user
   end
 
   def new
@@ -13,9 +14,13 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(content: params[:content])
-    @post.save
+    @post = Post.new(content: params[:content], user_id: @current_user.id)
+  if @post.save
+    flash[:notice] = "投稿を作成しました"
     redirect_to("/posts/index")
+  else
+    render("posts/new")
+  end
   end
 
   def edit
